@@ -194,7 +194,7 @@
       display: block;
     }
 
-    /* GUÍA DE NAVEGACIÓN Y BOTONES EN PANTALLA */
+    /* GUÍA DE NAVEGACIÓN Y BOTONES EN PANTALLA (CON FLECHA MINIMIZADORA) */
     #nav-guide {
       position: fixed;
       top: 50%;
@@ -215,6 +215,42 @@
       gap: 10px;
       user-select: none;
       cursor: default !important;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease;
+    }
+
+    #nav-guide.minimized {
+      transform: translateY(-50%) translateX(calc(100% + 35px));
+      opacity: 0.95;
+    }
+
+    /* Botón estético de la flechita para minimizar/desplegar */
+    #btn-toggle-nav-guide {
+      position: absolute;
+      top: 50%;
+      left: -28px;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 48px;
+      background: linear-gradient(135deg, rgba(30, 20, 50, 0.95), rgba(20, 14, 35, 0.95));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      color: #c084fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer !important;
+      font-size: 11px;
+      box-shadow: -4px 4px 14px rgba(0, 0, 0, 0.5);
+      transition: all 0.25s ease;
+      z-index: 10000000;
+      padding: 0;
+    }
+    #btn-toggle-nav-guide:hover {
+      background: rgba(168, 85, 247, 0.85);
+      color: #ffffff;
+      width: 29px;
+      left: -31px;
     }
 
     .guide-title {
@@ -319,6 +355,17 @@
   </style>
 
   <script>
+    // Función para minimizar/desplegar el panel de navegación lateral
+    function alternarNavGuide() {
+      const panel = document.getElementById('nav-guide');
+      const btn = document.getElementById('btn-toggle-nav-guide');
+      if (!panel || !btn) return;
+      panel.classList.toggle('minimized');
+      const estaMinimizado = panel.classList.contains('minimized');
+      btn.innerHTML = estaMinimizado ? '◀' : '▶';
+      btn.title = estaMinimizado ? 'Mostrar panel de navegación' : 'Minimizar panel';
+    }
+
     function abrirModalObra(titulo, desc, link) {
       document.getElementById('artwork-modal-title').textContent = titulo || 'Obra';
       document.getElementById('artwork-modal-desc').textContent = desc || 'Descripción disponible próximamente.';
@@ -1260,9 +1307,16 @@
     </div>
   </div>
 
-  <!-- GUÍA DE NAVEGACIÓN Y BOTONES EN PANTALLA -->
+  <!-- GUÍA DE NAVEGACIÓN Y BOTONES EN PANTALLA (CON FLECHITA MINIMIZADORA) -->
   <div id="nav-guide">
-    <div class="guide-title">Navegación</div>
+    <button id="btn-toggle-nav-guide" onclick="alternarNavGuide()" title="Minimizar / Mostrar panel de navegación">
+      ▶
+    </button>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <div class="guide-title">Navegación</div>
+      <button onclick="alternarNavGuide()" title="Minimizar panel" style="background: none; border: none; color: #a855f7; cursor: pointer; font-size: 11px; padding: 0 2px;">✕</button>
+    </div>
     
     <div class="arrow-pad">
       <div class="key-cap" onclick="moverConBoton('ArrowUp')">↑</div>
