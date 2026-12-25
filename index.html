@@ -272,6 +272,7 @@
       gap: 5px;
     }
     .key-cap {
+      -webkit-touch-callout: none;
       width: 34px;
       height: 34px;
       background: #252535;
@@ -382,6 +383,110 @@
       .key-cap { width: 42px; height: 42px; }
       #btn-toggle-nebulosa { width: 96px; line-height: 1.35; }
     }
+
+    /* FICHA CON IMAGEN DE LA OBRA */
+    #artwork-modal-overlay { overflow-y: auto; }
+    #artwork-modal { margin: auto; }
+    #artwork-modal.con-imagen { max-width: 880px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 28px; align-items: center; }
+    #artwork-modal-imagen { display: none; position: relative; padding: 0; border: 0; background: none; cursor: zoom-in !important; }
+    #artwork-modal.con-imagen #artwork-modal-imagen { display: block; }
+    #artwork-modal-imagen img { display: block; margin: 0 auto; max-width: 100%; max-height: 66vh; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
+    #artwork-modal-imagen span { display: block; margin-top: 9px; font-size: 12px; font-weight: 600; color: #e9d5ff; text-align: center; }
+    #artwork-modal-artista { margin: -4px 0 10px 0; font-size: 13px; font-weight: 600; color: #f0abfc; }
+    #artwork-modal-tecnica { margin: 0 0 10px 0; font-size: 12px; color: #b9a3d9; }
+    #artwork-modal-pregunta { margin: 0 0 18px 0; padding-top: 14px; border-top: 1px solid rgba(192, 132, 252, 0.3); font-size: 14px; font-weight: 600; line-height: 1.5; color: #ffffff; }
+    #artwork-modal-artista:empty, #artwork-modal-tecnica:empty, #artwork-modal-pregunta:empty { display: none; }
+    .ficha-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .ficha-acciones a, .ficha-acciones button {
+      display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 10px;
+      border: 1px solid rgba(192, 132, 252, 0.45); border-radius: 10px; background: rgba(255, 255, 255, 0.06);
+      color: #ffffff; font-size: 12.5px; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer !important;
+    }
+    .ficha-acciones a:hover, .ficha-acciones button:hover { background: rgba(168, 85, 247, 0.35); }
+    .ficha-acciones .ancho { grid-column: 1 / -1; }
+
+    /* VISOR PARA ACERCAR LA OBRA */
+    #zoom-obra { display: none; position: fixed; inset: 0; z-index: 10000004; background: #07050d; overflow: hidden; touch-action: none; }
+    #zoom-obra.abierto { display: block; }
+    #zoom-obra img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; cursor: grab !important; }
+    .zoom-controles { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 8px; }
+    .zoom-controles button { min-width: 48px; height: 48px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 12px; background: rgba(20, 14, 35, 0.92); color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer !important; }
+    .zoom-controles button.signo { font-size: 22px; }
+
+    /* RECORRIDO GUIADO */
+    #recorrido { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 9999990; display: flex; align-items: stretch; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 14px; background: rgba(14, 14, 20, 0.92); overflow: hidden; }
+    #recorrido button { min-height: 48px; padding: 0 16px; border: 0; background: none; color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer !important; }
+    #recorrido button:hover { background: rgba(168, 85, 247, 0.4); }
+    #recorrido-actual { min-width: 132px; border-left: 1px solid rgba(255, 255, 255, 0.15) !important; border-right: 1px solid rgba(255, 255, 255, 0.15) !important; color: #e9d5ff !important; font-variant-numeric: tabular-nums; }
+
+    /* CONTADOR DE ESTRELLAS */
+    #contador-estrellas { position: fixed; left: 20px; top: 20px; z-index: 9999990; display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 13px; border: 1px solid rgba(244, 208, 111, 0.45); border-radius: 14px; background: rgba(14, 14, 20, 0.92); color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer !important; font-variant-numeric: tabular-nums; }
+    #contador-estrellas svg { width: 20px; height: 20px; fill: #f4d06f; }
+    #contador-estrellas.brilla svg { animation: estrella-nueva 0.9s ease-out; }
+    @keyframes estrella-nueva { 0% { transform: scale(1); } 35% { transform: scale(1.9) rotate(35deg); } 100% { transform: scale(1); } }
+    body.cargando #recorrido, body.cargando #contador-estrellas { visibility: hidden; }
+
+    /* VENTANA DE LA CONSTELACIÓN */
+    #constelacion-overlay { display: none; position: fixed; inset: 0; z-index: 10000000; padding: 16px; overflow-y: auto; background: rgba(8, 6, 16, 0.8); }
+    #constelacion-overlay.abierto { display: flex; }
+    #constelacion-panel { position: relative; width: 100%; max-width: 480px; margin: auto; padding: 26px 24px 22px; border: 1px solid rgba(192, 132, 252, 0.4); border-radius: 20px; background: #150e26; color: #ffffff; text-align: center; }
+    #constelacion-panel canvas { display: block; width: 100%; height: auto; margin: 26px 0 14px 0; border-radius: 12px; background: #0b0716; }
+    #constelacion-panel h2 { margin: 0 30px 6px; font-size: 20px; line-height: 1.3; }
+    #constelacion-panel p { margin: 0 0 16px 0; font-size: 13.5px; line-height: 1.55; color: #d8c6ee; }
+    #constelacion-cerrar { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; background: none; color: #e9d5ff; font-size: 17px; cursor: pointer !important; }
+    #constelacion-recuerdo { background: #f4d06f !important; color: #1a0f2e !important; border-color: #f4d06f !important; }
+    #constelacion-reiniciar { margin-top: 10px; padding: 10px; border: 0; background: none; color: #b9a3d9; font-size: 12px; text-decoration: underline; cursor: pointer !important; }
+
+    /* AVISO BREVE Y TRANSICIÓN */
+    #aviso { position: fixed; left: 50%; top: 24px; transform: translate(-50%, -80px); z-index: 10000005; width: max-content; max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 12px; background: #f4d06f; color: #1a0f2e; font-size: 13.5px; font-weight: 600; text-align: center; opacity: 0; transition: transform 0.35s ease, opacity 0.35s ease; pointer-events: none; }
+    #aviso.visible { transform: translate(-50%, 0); opacity: 1; }
+    #cortina { position: fixed; inset: 0; z-index: 9999980; background: #07050d; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
+    #cortina.cerrada { opacity: 1; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #f4d06f; outline-offset: 2px; }
+
+    @media (max-width: 768px), (max-height: 480px) {
+      #artwork-modal.con-imagen { grid-template-columns: 1fr; max-width: 440px; gap: 16px; }
+      #artwork-modal-imagen { padding: 0 28px; }
+      #artwork-modal-imagen img { max-height: 42vh; }
+      #recorrido { left: 12px; bottom: 14px; transform: none; }
+      #recorrido button { padding: 0 13px; }
+      #recorrido-actual { min-width: 108px; }
+      #contador-estrellas { left: 12px; top: 12px; }
+    }
+    @media (max-height: 480px) and (min-width: 600px) {
+      #artwork-modal.con-imagen { grid-template-columns: 1fr 1fr; max-width: 760px; }
+      #artwork-modal-imagen img { max-height: 70vh; }
+    }
+    /* NEBU, GUÍA DE LA GALERÍA */
+    #nebu-boton { position: fixed; left: 20px; bottom: 20px; z-index: 9999991; width: 68px; height: 68px; padding: 8px; border: 2px solid #b48cf0; border-radius: 50%; background: #3b1f6b; cursor: pointer !important; transition: transform 0.2s ease; }
+    #nebu-boton:hover { transform: scale(1.07); }
+    #nebu-boton svg, .nebu-cara svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .nebu-ojos { transform-origin: 32px 33.5px; animation: nebu-parpadeo 5.5s infinite; }
+    @keyframes nebu-parpadeo { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.08); } }
+    #nebu-saludo { position: fixed; left: 100px; bottom: 34px; z-index: 9999990; max-width: 210px; padding: 11px 15px; border: 0; border-radius: 14px 14px 14px 3px; background: #ffffff; color: #2a1745; font-size: 13px; font-weight: 600; line-height: 1.4; text-align: left; opacity: 0; visibility: hidden; transform: translateX(-10px); transition: all 0.3s ease; cursor: pointer !important; }
+    #nebu-saludo.visible { opacity: 1; visibility: visible; transform: none; }
+    #nebu-panel { position: fixed; left: 20px; bottom: 100px; z-index: 10000000; display: none; flex-direction: column; width: 372px; max-height: min(560px, calc(100vh - 124px)); border: 1px solid rgba(180, 140, 240, 0.5); border-radius: 18px; background: #160e29; color: #ffffff; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6); overflow: hidden; cursor: default; }
+    #nebu-panel.abierto { display: flex; animation: modalFadeIn 0.2s ease-out; }
+    .nebu-cabecera { display: flex; align-items: center; gap: 12px; padding: 13px 10px 13px 16px; background: #2b1750; }
+    .nebu-cara { flex-shrink: 0; width: 44px; height: 44px; }
+    .nebu-cabecera strong { display: block; font-size: 16px; line-height: 1.2; }
+    .nebu-cabecera small { font-size: 12px; color: #d3c0ef; }
+    #nebu-cerrar { width: 44px; height: 44px; margin-left: auto; border: 0; background: none; color: #e9defa; font-size: 17px; cursor: pointer !important; }
+    #nebu-cuerpo { padding: 16px; overflow-y: auto; overscroll-behavior: contain; }
+    .nebu-dice { margin: 0 0 14px 0; padding: 12px 14px; border-radius: 4px 14px 14px 14px; background: #2a1c47; font-size: 14px; line-height: 1.6; color: #f3ecfc; white-space: pre-line; }
+    .nebu-pregunta { width: fit-content; max-width: 88%; margin: 0 0 12px auto; padding: 10px 14px; border-radius: 14px 4px 14px 14px; background: #7c3aed; font-size: 14px; font-weight: 600; line-height: 1.45; }
+    #nebu-cuerpo button, #nebu-cuerpo a { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 46px; margin: 0 0 8px 0; padding: 10px 14px; border: 1px solid rgba(180, 140, 240, 0.4); border-radius: 12px; background: rgba(255, 255, 255, 0.05); color: #ffffff; font-size: 13.5px; font-weight: 500; line-height: 1.4; text-align: left; text-decoration: none; cursor: pointer !important; }
+    #nebu-cuerpo button:hover, #nebu-cuerpo a:hover { background: rgba(124, 58, 237, 0.45); }
+    #nebu-cuerpo .nebu-accion { justify-content: center; border-color: #f4d06f; background: #f4d06f; color: #1a0f2e; font-weight: 700; text-align: center; }
+    #nebu-cuerpo .nebu-accion:hover { background: #ffe08a; }
+    #nebu-cuerpo .nebu-volver { justify-content: center; margin: 4px 0 0 0; border-color: transparent; background: none; color: #d3c0ef; }
+    body.cargando #nebu-boton { visibility: hidden; }
+    @media (max-width: 768px), (max-height: 480px) {
+      #nebu-boton { left: auto; bottom: auto; right: 12px; top: 12px; width: 60px; height: 60px; padding: 7px; }
+      #nebu-saludo { left: auto; bottom: auto; right: 12px; top: 82px; max-width: 230px; border-radius: 14px 3px 14px 14px; }
+      #nebu-panel { left: 8px; right: 8px; bottom: 8px; width: auto; max-width: 480px; margin: 0 auto; max-height: calc(100vh - 92px); max-height: calc(100dvh - 92px); }
+    }
+    @media (prefers-reduced-motion: reduce) { #contador-estrellas svg, #artwork-modal, #nebu-panel, .nebu-ojos { animation: none !important; } #aviso, #cortina { transition: none; } }
   </style>
 
   <script>
@@ -520,6 +625,7 @@
           mostrarProgreso(0.9, 'Colgando las obras…');
           // Entra cuando las obras están listas, o a los 10 segundos si la conexión es lenta
           Promise.race([Promise.all(cargasDeObras), new Promise(r => setTimeout(r, 10000))]).then(() => {
+            prepararRecorrido();
             mostrarProgreso(1, 'Todo listo');
             ocultarCarga();
           });
@@ -627,8 +733,10 @@
     }
 
     function cerrarModalObra() {
+      const estabaAbierta = document.getElementById('artwork-modal-overlay').style.display === 'flex';
       document.getElementById('artwork-modal-overlay').style.display = 'none';
       activarMovimiento(true);
+      if (estabaAbierta && celebrar) { celebrar = false; abrirConstelacion(); }
     }
 
     function abrirModalVideo(videoId) {
@@ -653,7 +761,7 @@
     });
 
     // MOVIMIENTO RELATIVO A HACIA DÓNDE MIRA LA CÁMARA
-    function moverConBoton(tecla) {
+    function moverConBoton(tecla, paso) {
       const cameraRig = document.querySelector('#rig');
       const cameraEl = document.querySelector('a-camera');
       if (cameraRig && cameraEl && cameraEl.object3D) {
@@ -662,7 +770,6 @@
         dir.y = 0;
         dir.normalize();
 
-        const paso = 0.8;
         let dx = 0, dz = 0;
 
         if (tecla === 'ArrowUp') {
@@ -700,11 +807,14 @@
         enLaNebulosa = true;
         btn.textContent = '🏛️ Volver a la Galería';
         btn.classList.add('afuera');
+        viaje.activo = false;
+        mostrarConstelacionEnCielo(true);
       } else {
         cameraRig.setAttribute('position', ultimaPosicionGaleria);
         enLaNebulosa = false;
         btn.textContent = '🌌 Salir a la Nebulosa';
         btn.classList.remove('afuera');
+        mostrarConstelacionEnCielo(false);
       }
     }
 
@@ -1136,23 +1246,661 @@
       }
     });
 
+    // =========================================================================
+    // AJUSTES QUE PUEDES CAMBIAR
+    // =========================================================================
+    const WHATSAPP_GALERIA = '50375618715';          // número que recibe las consultas
+    const SITIO_WEB = 'galerianebulosa.com';         // aparece en el recuerdo descargable
+    const ESTRELLAS_META = 12;                       // obras que completan la constelación (máximo 12)
+    const PAGINA_PARA_COMPARTIR = '';                // vacío = el enlace abre directamente esta galería
+
+    // =========================================================================
+    // NEBU, GUÍA DE LA GALERÍA: PREGUNTAS Y RESPUESTAS QUE PUEDES CAMBIAR
+    // - Para cambiar un texto, edita lo que está entre comillas invertidas ( ` ).
+    // - Para agregar una pregunta, copia un bloque completo { … }, y cámbialo.
+    // - Para quitar una, borra su bloque completo.
+    // Cada botón lleva "enlace" (una página) o "accion" (algo dentro de la galería):
+    //   recorrido, constelacion, whatsapp
+    // =========================================================================
+    const NEBU_SALUDO = `¡Hola! Soy Nebu y conozco cada rincón de esta galería. ¿En qué te ayudo?`;
+
+    const NEBU_PREGUNTAS = [
+      {
+        pregunta: `¿Cómo recorro la galería?`,
+        respuesta: `Lo más fácil es tocar «Siguiente», abajo: te llevo frente a cada obra.
+
+Si prefieres caminar a tu ritmo, mantén presionadas las flechas del panel. Desde una computadora también puedes usar el teclado (flechas o W, A, S, D). Para mirar alrededor, arrastra la pantalla.
+
+Toca cualquier obra para conocer su historia y verla de cerca.`,
+        botones: [{ texto: `Empezar el recorrido`, accion: `recorrido` }]
+      },
+      {
+        pregunta: `¿Cómo compro una de estas obras?`,
+        respuesta: `1. Toca la obra que te gustó.
+2. En su ficha, elige «Consultar por WhatsApp». El mensaje ya lleva el nombre de la obra.
+3. Ahí coordinas la disponibilidad, el precio y la entrega.`,
+        botones: [{ texto: `Ver las obras`, accion: `recorrido` }]
+      },
+      {
+        pregunta: `¿Cómo expongo mi obra aquí?`,
+        respuesta: `Postúlala en línea. El formulario te guía en 6 pasos: eliges tu categoría y modalidad, y envías tus datos, la imagen y la ficha de tu obra.
+
+El jurado evalúa a ciegas, con códigos anónimos: no ve tu nombre ni tus seguidores.
+
+Si tienes entre 12 y 17 años, necesitas la autorización firmada de tu madre, padre o representante legal y un documento de identidad.`,
+        botones: [{ texto: `Postular mi obra`, enlace: `https://galerianebulosa.com/postulacion-y-registro-en-galeria-nebulosa/` }]
+      },
+      {
+        pregunta: `¿Qué es la constelación?`,
+        respuesta: `Es el cielo que enciendes con tu visita. Cada obra que abres suma una estrella y, al llegar a 12, descubres la figura completa.
+
+Después puedes verla en la nebulosa y descargar un recuerdo.`,
+        botones: [{ texto: `Ver mi constelación`, accion: `constelacion` }]
+      },
+      {
+        pregunta: `¿Dónde están los ganadores?`,
+        respuesta: `Estás en la vista general de la galería. Cuando concluye un certamen, se inaugura la sala con las obras ganadoras y los trofeos de los tres primeros lugares.
+
+¿Te gustaría que tu obra esté en la próxima?`,
+        botones: [{ texto: `Postular mi obra`, enlace: `https://galerianebulosa.com/postulacion-y-registro-en-galeria-nebulosa/` }]
+      },
+      {
+        pregunta: `¿Los certificados son auténticos?`,
+        respuesta: `Sí. Cada certificado que emite Galería Nebulosa tiene un código único que evita duplicados. Puedes comprobarlo en línea escribiendo ese código.`,
+        botones: [{ texto: `Validar un certificado`, enlace: `https://galerianebulosa.com/certificados-legitimos/` }]
+      },
+      {
+        pregunta: `Tengo otra pregunta`,
+        respuesta: `Con gusto. Escríbele al equipo de Galería Nebulosa por WhatsApp y te atenderá una persona.`,
+        botones: [{ texto: `Escribir por WhatsApp`, accion: `whatsapp` }]
+      }
+    ];
+
+    // =========================================================================
+    // FICHA DE LA OBRA CON IMAGEN
+    // Campos opcionales en obra-interactiva: artista, tecnica, pregunta
+    // =========================================================================
+    let obras = [];            // todas las obras, en orden (1, 2, 3…)
+    let obraActual = -1;
+
+    function imagenDeObra(url, lado) {
+      const limpia = url.replace(/^http:\/\//i, 'https://');
+      if (!limpia.includes('galerianebulosa.com') && !limpia.includes('wp-content')) return limpia;
+      return 'https://images.weserv.nl/?url=' + encodeURIComponent(limpia) + `&w=${lado}&h=${lado}&fit=inside&we&output=webp&q=90`;
+    }
+
+    function enlaceDeObra(numero) {
+      const url = new URL(PAGINA_PARA_COMPARTIR || location.href.split(/[?#]/)[0]);
+      url.searchParams.set('obra', numero);
+      return url.href;
+    }
+
+    function abrirFicha(datos, el) {
+      const modal = document.getElementById('artwork-modal');
+      const indice = obras.findIndex(o => o.el === el);
+      const obra = obras[indice];
+      const conImagen = !!(obra && obra.src);
+
+      modal.classList.toggle('con-imagen', conImagen);
+      document.getElementById('artwork-modal-artista').textContent = datos.artista || '';
+      document.getElementById('artwork-modal-tecnica').textContent = datos.tecnica || '';
+      document.getElementById('artwork-modal-pregunta').textContent = datos.pregunta || '';
+      document.getElementById('ficha-acciones').style.display = obra ? '' : 'none';
+
+      const img = document.querySelector('#artwork-modal-imagen img');
+      img.removeAttribute('src');
+      if (conImagen) {
+        img.alt = datos.titulo;
+        img.onerror = () => { img.onerror = null; img.src = obra.src; };
+        img.src = imagenDeObra(obra.src, 1100);
+      }
+      if (obra) {
+        obraActual = indice;
+        actualizarRecorrido();
+        const texto = `Hola, me interesa la obra «${datos.titulo}»` + (datos.artista ? ` de ${datos.artista}` : '') +
+          `, que vi en la galería 3D. ${enlaceDeObra(indice + 1)}`;
+        document.getElementById('ficha-consultar').href = `https://wa.me/${WHATSAPP_GALERIA}?text=${encodeURIComponent(texto)}`;
+      }
+      abrirModalObra(datos.titulo, datos.desc, datos.link);
+      document.getElementById('artwork-modal-overlay').scrollTop = 0;
+      if (obra) encenderEstrella(indice + 1);
+    }
+
+    let avisoReloj = null;
+    function avisar(texto) {
+      const aviso = document.getElementById('aviso');
+      aviso.textContent = texto;
+      aviso.classList.add('visible');
+      clearTimeout(avisoReloj);
+      avisoReloj = setTimeout(() => aviso.classList.remove('visible'), 3200);
+    }
+
+    async function compartirObra() {
+      const obra = obras[obraActual];
+      if (!obra) return;
+      const url = enlaceDeObra(obraActual + 1);
+      const tactil = matchMedia('(pointer: coarse)').matches;
+      if (tactil && navigator.share) {
+        try { await navigator.share({ title: obra.datos.titulo, text: `Mira «${obra.datos.titulo}» en la galería 3D`, url: url }); return; }
+        catch (err) { if (err.name === 'AbortError') return; }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        avisar('Enlace copiado. Ya puedes pegarlo donde quieras.');
+      } catch (err) {
+        window.prompt('Copia este enlace:', url);
+      }
+    }
+
+    // =========================================================================
+    // VISOR PARA ACERCAR LA OBRA (rueda, botones, arrastre y dos dedos)
+    // =========================================================================
+    const zoom = { escala: 1, minima: 1, x: 0, y: 0, dedos: new Map() };
+
+    function pintarZoom() {
+      const img = document.querySelector('#zoom-obra img');
+      const ancho = img.naturalWidth * zoom.escala, alto = img.naturalHeight * zoom.escala;
+      const limitar = (v, medida, ventana) => medida <= ventana ? (ventana - medida) / 2 : Math.min(0, Math.max(ventana - medida, v));
+      zoom.x = limitar(zoom.x, ancho, innerWidth);
+      zoom.y = limitar(zoom.y, alto, innerHeight);
+      img.style.transform = `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.escala})`;
+    }
+    function acercarZoom(factor, cx, cy) {
+      if (cx == null) { cx = innerWidth / 2; cy = innerHeight / 2; }
+      const nueva = Math.min(zoom.minima * 10, Math.max(zoom.minima, zoom.escala * factor));
+      zoom.x = cx - (cx - zoom.x) * (nueva / zoom.escala);
+      zoom.y = cy - (cy - zoom.y) * (nueva / zoom.escala);
+      zoom.escala = nueva;
+      pintarZoom();
+    }
+    function encajarZoom() {
+      const img = document.querySelector('#zoom-obra img');
+      if (!img.naturalWidth) return;
+      zoom.minima = Math.min(innerWidth / img.naturalWidth, innerHeight / img.naturalHeight);
+      zoom.escala = zoom.minima;
+      zoom.x = zoom.y = 0;
+      pintarZoom();
+    }
+    function abrirZoom() {
+      const obra = obras[obraActual];
+      if (!obra || !obra.src) return;
+      const img = document.querySelector('#zoom-obra img');
+      img.alt = obra.datos.titulo;
+      img.onload = encajarZoom;
+      img.onerror = () => { img.onerror = null; img.src = obra.src; };
+      img.src = imagenDeObra(obra.src, 2400);
+      document.getElementById('zoom-obra').classList.add('abierto');
+    }
+    function cerrarZoom() {
+      document.getElementById('zoom-obra').classList.remove('abierto');
+      zoom.dedos.clear();
+    }
+
+    // Escape cierra primero el visor y deja la ficha abierta
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (document.getElementById('zoom-obra').classList.contains('abierto')) { e.stopImmediatePropagation(); cerrarZoom(); }
+      cerrarConstelacion();
+      cerrarNebu();
+    }, true);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const caja = document.getElementById('zoom-obra');
+      const img = caja.querySelector('img');
+      caja.addEventListener('wheel', (e) => { e.preventDefault(); acercarZoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX, e.clientY); }, { passive: false });
+      img.addEventListener('dblclick', (e) => { if (zoom.escala > zoom.minima * 1.05) encajarZoom(); else acercarZoom(3, e.clientX, e.clientY); });
+      img.addEventListener('pointerdown', (e) => { e.preventDefault(); img.setPointerCapture(e.pointerId); zoom.dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+      img.addEventListener('pointermove', (e) => {
+        const antes = zoom.dedos.get(e.pointerId);
+        if (!antes) return;
+        const otro = [...zoom.dedos].find(d => d[0] !== e.pointerId);
+        if (otro) {
+          const o = otro[1];
+          const d0 = Math.hypot(antes.x - o.x, antes.y - o.y), d1 = Math.hypot(e.clientX - o.x, e.clientY - o.y);
+          if (d0 > 0) acercarZoom(d1 / d0, (e.clientX + o.x) / 2, (e.clientY + o.y) / 2);
+        } else {
+          zoom.x += e.clientX - antes.x;
+          zoom.y += e.clientY - antes.y;
+          pintarZoom();
+        }
+        zoom.dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      });
+      ['pointerup', 'pointercancel'].forEach(t => img.addEventListener(t, (e) => zoom.dedos.delete(e.pointerId)));
+      window.addEventListener('resize', () => { if (caja.classList.contains('abierto')) encajarZoom(); });
+    });
+
+    // =========================================================================
+    // RECORRIDO GUIADO Y ENLACE POR OBRA
+    // =========================================================================
+    function reunirObras() {
+      obras = [...document.querySelectorAll('[obra-interactiva]')]
+        .filter(el => el.querySelector('[lienzo-obra]') && el.fichaDatos)
+        .map(el => ({ el: el, datos: el.fichaDatos, src: el.querySelector('[lienzo-obra]').imagenObra || '' }));
+      actualizarRecorrido();
+    }
+
+    function actualizarRecorrido() {
+      document.getElementById('recorrido-actual').textContent = obraActual < 0 ? 'Recorrer obras' : `Obra ${obraActual + 1} de ${obras.length}`;
+    }
+
+    // Busca un punto libre frente al cuadro, a la distancia justa para verlo completo
+    function puntoFrenteAObra(el) {
+      const o = el.object3D;
+      const marco = el.querySelector('a-box');
+      const ancho = parseFloat(marco.getAttribute('width')), alto = parseFloat(marco.getAttribute('height'));
+      const camara = el.sceneEl.camera;
+      const tangente = Math.tan(THREE.MathUtils.degToRad(camara.fov / 2));
+      const ideal = Math.min(4.8, Math.max(1.9, (alto * 1.45) / (2 * tangente), (ancho * (camara.aspect < 1 ? 1.35 : 1.12)) / (2 * tangente * camara.aspect)));
+      const frente = new THREE.Vector3(0, 0, 1).applyQuaternion(o.quaternion);
+      const lado = new THREE.Vector3(1, 0, 0).applyQuaternion(o.quaternion);
+      const choque = document.querySelector('#rig').components['colision-paredes'];
+      if (!choque.listo) choque.construir();
+      const libre = (x, z) => choque.mapa && choque.mapa.activo ? choque.mapa.permitido(x, z) : esDentroDeLaGaleria(x, z);
+      for (const corrido of [0, 0.5, -0.5, 1, -1, 1.6, -1.6]) {
+        for (const extra of [0, -0.3, 0.4, -0.6, 0.9, 1.5, 2.2]) {
+          const d = Math.max(1.4, ideal + extra);
+          const x = o.position.x + frente.x * d + lado.x * corrido, z = o.position.z + frente.z * d + lado.z * corrido;
+          if (libre(x, z)) return { x: x, z: z, giro: Math.atan2(x - o.position.x, z - o.position.z) };
+        }
+      }
+      return null;
+    }
+
+    const viaje = { activo: false };
+
+    function colocarCamara(x, z, giro, inclinacion) {
+      const rig = document.querySelector('#rig');
+      const mirada = rig.querySelector('a-camera').components['look-controls'];
+      const choque = rig.components['colision-paredes'];
+      rig.object3D.position.set(x, 2.05, z);
+      choque.prev.copy(rig.object3D.position);
+      choque.bueno.copy(rig.object3D.position);
+      mirada.yawObject.rotation.y = giro - rig.object3D.rotation.y;
+      mirada.pitchObject.rotation.x = inclinacion;
+    }
+
+    function irAObra(indice, inmediato) {
+      if (!obras.length) return;
+      if (enLaNebulosa) { alternarNebulosa(); inmediato = true; }
+      obraActual = (indice + obras.length) % obras.length;
+      actualizarRecorrido();
+      const destino = puntoFrenteAObra(obras[obraActual].el);
+      if (destino) viajarA(destino, inmediato);
+    }
+
+    function viajarA(destino, inmediato) {
+      const rig = document.querySelector('#rig');
+      const mirada = rig.querySelector('a-camera').components['look-controls'];
+      const p = rig.object3D.position;
+      if (inmediato) { viaje.activo = false; colocarCamara(destino.x, destino.z, destino.giro, 0); return; }
+
+      // Camina si el paso está despejado; si hay una pared en medio, cambia con un fundido breve
+      const mapa = rig.components['colision-paredes'].mapa;
+      const distancia = Math.hypot(destino.x - p.x, destino.z - p.z);
+      let despejado = distancia < 14 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      for (let i = 0; despejado && i <= 40; i++) {
+        if (!mapa.permitido(p.x + (destino.x - p.x) * i / 40, p.z + (destino.z - p.z) * i / 40)) despejado = false;
+      }
+      if (despejado) {
+        const giro0 = rig.object3D.rotation.y + mirada.yawObject.rotation.y;
+        const vuelta = Math.atan2(Math.sin(destino.giro - giro0), Math.cos(destino.giro - giro0));
+        Object.assign(viaje, { activo: true, t: 0, dura: Math.min(2600, 700 + distancia * 220 + Math.abs(vuelta) * 200), x0: p.x, z0: p.z, giro0: giro0, vuelta: vuelta, pitch0: mirada.pitchObject.rotation.x, destino: destino });
+      } else {
+        viaje.activo = false;
+        const cortina = document.getElementById('cortina');
+        cortina.classList.add('cerrada');
+        setTimeout(() => { colocarCamara(destino.x, destino.z, destino.giro, 0); cortina.classList.remove('cerrada'); }, 260);
+      }
+    }
+    function obraSiguiente() { irAObra(obraActual + 1); }
+    function obraAnterior() { irAObra(obraActual < 0 ? obras.length - 1 : obraActual - 1); }
+    function abrirObraActual() {
+      if (obraActual < 0) { irAObra(0); return; }
+      const obra = obras[obraActual];
+      abrirFicha(obra.datos, obra.el);
+    }
+    function siguienteDesdeFicha() { cerrarModalObra(); if (!document.getElementById('constelacion-overlay').classList.contains('abierto')) obraSiguiente(); }
+
+    // Mueve la cámara en el recorrido y al mantener presionada una flecha del panel
+    const andar = { tecla: null, pendiente: 0 };
+    AFRAME.registerComponent('recorrido-guiado', {
+      tick: function (tiempo, delta) {
+        const dt = Math.min(delta || 16, 100);
+        if (viaje.activo) {
+          viaje.t = Math.min(1, viaje.t + dt / viaje.dura);
+          const s = viaje.t * viaje.t * (3 - 2 * viaje.t), d = viaje.destino;
+          colocarCamara(viaje.x0 + (d.x - viaje.x0) * s, viaje.z0 + (d.z - viaje.z0) * s, viaje.giro0 + viaje.vuelta * s, viaje.pitch0 * (1 - s));
+          if (viaje.t >= 1) viaje.activo = false;
+          return;
+        }
+        if (andar.tecla || andar.pendiente > 0) {
+          const paso = 0.0032 * dt;
+          moverConBoton(andar.ultima, paso);
+          andar.pendiente = Math.max(0, andar.pendiente - paso);
+        }
+      }
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.key-cap').forEach((flecha) => {
+        flecha.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          viaje.activo = false;
+          andar.tecla = andar.ultima = flecha.dataset.tecla;
+          andar.pendiente = 0.8;   // un toque corto avanza un paso
+        });
+        flecha.addEventListener('contextmenu', (e) => e.preventDefault());
+      });
+      const soltar = () => { andar.tecla = null; };
+      ['pointerup', 'pointercancel', 'blur'].forEach(t => window.addEventListener(t, soltar));
+      // Cualquier movimiento propio interrumpe el recorrido
+      window.addEventListener('pointerdown', (e) => { if (e.target.tagName === 'CANVAS') viaje.activo = false; });
+      window.addEventListener('keydown', (e) => { if (/^(Arrow|Key[WASD])/.test(e.code)) viaje.activo = false; });
+    });
+
+    function prepararRecorrido() {
+      reunirObras();
+      const pedida = parseInt(new URLSearchParams(location.search).get('obra'), 10);
+      if (pedida >= 1 && pedida <= obras.length) irAObra(pedida - 1, true);
+      actualizarContador();
+      saludarNebu();
+    }
+
+    // =========================================================================
+    // FUNCIONAMIENTO DE NEBU
+    // =========================================================================
+    const NEBU_ACCIONES = {
+      recorrido: () => irAObra(obraActual < 0 ? 0 : obraActual),
+      constelacion: () => abrirConstelacion(),
+      whatsapp: () => window.open(`https://wa.me/${WHATSAPP_GALERIA}?text=${encodeURIComponent('Hola, estoy visitando la galería 3D y tengo una pregunta: ')}`, '_blank', 'noopener')
+    };
+
+    function crearElemento(tipo, clase, texto) {
+      const el = document.createElement(tipo);
+      if (clase) el.className = clase;
+      if (texto) el.textContent = texto;
+      return el;
+    }
+
+    function nebuInicio() {
+      const cuerpo = document.getElementById('nebu-cuerpo');
+      cuerpo.replaceChildren(crearElemento('p', 'nebu-dice', NEBU_SALUDO));
+      NEBU_PREGUNTAS.forEach((item, i) => {
+        const boton = crearElemento('button', '', item.pregunta);
+        boton.append(crearElemento('span', '', '›'));
+        boton.addEventListener('click', (e) => nebuResponder(i, e.detail === 0));
+        cuerpo.append(boton);
+      });
+      cuerpo.scrollTop = 0;
+    }
+
+    function nebuResponder(indice, conTeclado) {
+      const item = NEBU_PREGUNTAS[indice];
+      const cuerpo = document.getElementById('nebu-cuerpo');
+      cuerpo.replaceChildren(crearElemento('p', 'nebu-pregunta', item.pregunta), crearElemento('p', 'nebu-dice', item.respuesta));
+      (item.botones || []).forEach((b) => {
+        const el = crearElemento(b.enlace ? 'a' : 'button', 'nebu-accion', b.texto);
+        if (b.enlace) { el.href = b.enlace; el.target = '_blank'; el.rel = 'noopener'; }
+        else el.addEventListener('click', () => { cerrarNebu(); if (NEBU_ACCIONES[b.accion]) NEBU_ACCIONES[b.accion](); });
+        cuerpo.append(el);
+      });
+      const volver = crearElemento('button', 'nebu-volver', '‹ Ver otras preguntas');
+      volver.addEventListener('click', (e) => { nebuInicio(); if (e.detail === 0) cuerpo.querySelector('button').focus(); });
+      cuerpo.append(volver);
+      cuerpo.scrollTop = 0;
+      if (conTeclado) cuerpo.querySelector('a, button').focus();
+    }
+
+    function abrirNebu(conTeclado) {
+      ocultarSaludoNebu();
+      nebuInicio();
+      document.getElementById('nebu-panel').classList.add('abierto');
+      document.getElementById('nebu-boton').setAttribute('aria-expanded', 'true');
+      if (conTeclado) document.querySelector('#nebu-cuerpo button').focus();
+    }
+    function cerrarNebu() {
+      document.getElementById('nebu-panel').classList.remove('abierto');
+      document.getElementById('nebu-boton').setAttribute('aria-expanded', 'false');
+    }
+    function alternarNebu(conTeclado) {
+      if (document.getElementById('nebu-panel').classList.contains('abierto')) cerrarNebu();
+      else abrirNebu(conTeclado);
+    }
+
+    // Nebu se presenta una sola vez a cada visitante
+    function ocultarSaludoNebu() { document.getElementById('nebu-saludo').classList.remove('visible'); }
+    function saludarNebu() {
+      const clave = 'gn-nebu-saludo';
+      try { if (localStorage.getItem(clave)) return; } catch (err) {}
+      setTimeout(() => {
+        if (document.getElementById('nebu-panel').classList.contains('abierto')) return;
+        document.getElementById('nebu-saludo').classList.add('visible');
+        try { localStorage.setItem(clave, '1'); } catch (err) {}
+        setTimeout(ocultarSaludoNebu, 8000);
+      }, 3500);
+    }
+
+    // =========================================================================
+    // ENCIENDE TU CONSTELACIÓN
+    // El avance se guarda solo en el dispositivo de cada visitante
+    // =========================================================================
+    const CLAVE_AVANCE = 'gn-constelacion:' + location.pathname;
+    let visitadas = [];
+    try { visitadas = JSON.parse(localStorage.getItem(CLAVE_AVANCE)) || []; } catch (err) { visitadas = []; }
+    if (!Array.isArray(visitadas)) visitadas = [];
+    function guardarAvance() { try { localStorage.setItem(CLAVE_AVANCE, JSON.stringify(visitadas)); } catch (err) {} }
+
+    // Un ave en vuelo: 12 estrellas y las líneas que las unen
+    const AVE = [[-5.2, 1.5], [-4, 2.1], [-2.2, 1.6], [-1.2, 3.8], [1.2, 5.4], [0.8, 2.9], [0.3, 1.0], [1.9, -0.2], [4.2, -1.9], [4.9, -0.9], [-0.8, -0.5], [-3, 0.3]];
+    const LINEAS = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [7, 9], [7, 10], [10, 11], [11, 1], [2, 6]];
+
+    function estrellasEncendidas() { return Math.min(visitadas.length, ESTRELLAS_META); }
+
+    function dibujarConstelacion(ctx, x, y, ancho, alto) {
+      const total = AVE.length;
+      const encendidas = Math.floor(estrellasEncendidas() / ESTRELLAS_META * total);
+      const escala = Math.min(ancho / 12.6, alto / 9.6);
+      const punto = (i) => [x + ancho / 2 + AVE[i][0] * escala, y + alto / 2 - (AVE[i][1] - 1.75) * escala];
+      ctx.save();
+      ctx.lineCap = 'round';
+      LINEAS.forEach((l) => {
+        const viva = l[0] < encendidas && l[1] < encendidas;
+        const a = punto(l[0]), b = punto(l[1]);
+        ctx.strokeStyle = viva ? 'rgba(244, 208, 111, 0.85)' : 'rgba(216, 198, 238, 0.13)';
+        ctx.lineWidth = escala * (viva ? 0.055 : 0.03);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      });
+      for (let i = 0; i < total; i++) {
+        const p = punto(i), viva = i < encendidas, r = escala * (viva ? 0.3 : 0.11);
+        if (viva) {
+          const halo = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 3);
+          halo.addColorStop(0, 'rgba(255, 236, 178, 0.75)');
+          halo.addColorStop(1, 'rgba(244, 208, 111, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(p[0], p[1], r * 3, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fffaf0';
+          ctx.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const radio = k % 2 ? r * 0.3 : r, ang = k * Math.PI / 4 - Math.PI / 2;
+            ctx.lineTo(p[0] + Math.cos(ang) * radio, p[1] + Math.sin(ang) * radio);
+          }
+          ctx.closePath(); ctx.fill();
+        } else {
+          ctx.fillStyle = 'rgba(216, 198, 238, 0.4)';
+          ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    function actualizarContador() {
+      document.getElementById('contador-texto').textContent = estrellasEncendidas() >= ESTRELLAS_META ? 'Constelación completa' : `${estrellasEncendidas()} de ${ESTRELLAS_META} estrellas`;
+      pintarConstelacionEnCielo();
+    }
+
+    let celebrar = false;
+    function encenderEstrella(numero) {
+      if (visitadas.includes(numero)) return;
+      visitadas.push(numero);
+      guardarAvance();
+      if (visitadas.length > ESTRELLAS_META) return;
+      actualizarContador();
+      const contador = document.getElementById('contador-estrellas');
+      contador.classList.remove('brilla');
+      void contador.offsetWidth;
+      contador.classList.add('brilla');
+      if (visitadas.length === ESTRELLAS_META) { celebrar = true; avisar('¡Encendiste la última estrella!'); }
+      else if (visitadas.length === 1) avisar(`¡Tu primera estrella! Faltan ${ESTRELLAS_META - 1} para tu constelación.`);
+      else avisar(`Encendiste la estrella ${visitadas.length} de ${ESTRELLAS_META}`);
+    }
+
+    function abrirConstelacion() {
+      const completa = estrellasEncendidas() >= ESTRELLAS_META;
+      const faltan = ESTRELLAS_META - estrellasEncendidas();
+      const canvas = document.querySelector('#constelacion-panel canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      dibujarConstelacion(ctx, 0, 0, canvas.width, canvas.height);
+      document.getElementById('constelacion-titulo').textContent = completa ? '¡Completaste tu constelación!' : 'Enciende tu constelación';
+      document.getElementById('constelacion-texto').textContent = completa
+        ? 'Tu mirada le dio forma a este cielo. Sal a verla en la nebulosa o llévate un recuerdo de tu visita.'
+        : `Cada obra que abres enciende una estrella. ${faltan === 1 ? 'Te falta una' : 'Te faltan ' + faltan} para descubrir la figura completa.`;
+      document.getElementById('constelacion-recuerdo').style.display = completa ? '' : 'none';
+      document.getElementById('constelacion-reiniciar').style.display = visitadas.length ? '' : 'none';
+      document.getElementById('constelacion-overlay').classList.add('abierto');
+      activarMovimiento(false);
+    }
+    function cerrarConstelacion() {
+      const ventana = document.getElementById('constelacion-overlay');
+      if (!ventana.classList.contains('abierto')) return;
+      ventana.classList.remove('abierto');
+      activarMovimiento(true);
+    }
+    function reiniciarConstelacion() {
+      visitadas = [];
+      guardarAvance();
+      actualizarContador();
+      cerrarConstelacion();
+      avisar('Tu cielo está listo para empezar de nuevo.');
+    }
+    function verConstelacionEnNebulosa() {
+      cerrarConstelacion();
+      if (!enLaNebulosa) alternarNebulosa();
+    }
+
+    // La constelación aparece en el cielo, frente a la persona, al salir a la nebulosa
+    let cielo = null;
+    function pintarConstelacionEnCielo() {
+      if (!cielo) return;
+      const ctx = cielo.lienzo.getContext('2d');
+      ctx.clearRect(0, 0, 1024, 776);
+      dibujarConstelacion(ctx, 0, 0, 1024, 776);
+      cielo.textura.needsUpdate = true;
+    }
+    function mostrarConstelacionEnCielo(visible) {
+      const escena = document.querySelector('a-scene');
+      if (!cielo) {
+        const lienzo = document.createElement('canvas');
+        lienzo.width = 1024; lienzo.height = 776;
+        const textura = new THREE.CanvasTexture(lienzo);
+        textura.colorSpace = THREE.SRGBColorSpace;
+        const malla = new THREE.Mesh(new THREE.PlaneGeometry(15, 11.37), new THREE.MeshBasicMaterial({ map: textura, transparent: true, depthWrite: false, toneMapped: false }));
+        escena.object3D.add(malla);
+        cielo = { lienzo: lienzo, textura: textura, malla: malla };
+        pintarConstelacionEnCielo();
+      }
+      cielo.malla.visible = visible;
+      if (!visible) return;
+      const rig = document.querySelector('#rig');
+      const giro = rig.object3D.rotation.y + rig.querySelector('a-camera').components['look-controls'].yawObject.rotation.y;
+      const distancia = innerWidth < innerHeight ? 21 : 13;
+      const p = rig.object3D.position;
+      cielo.malla.position.set(p.x - Math.sin(giro) * distancia, p.y + 1.6, p.z - Math.cos(giro) * distancia);
+      cielo.malla.rotation.set(0, giro, 0);
+    }
+
+    // Recuerdo de la visita en una imagen lista para compartir
+    async function descargarRecuerdo() {
+      await Promise.all(['700 60px', '600 30px', '400 26px'].map(f => document.fonts.load(f + ' Poppins'))).catch(() => {});
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080; canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0d0819';
+      ctx.fillRect(0, 0, 1080, 1350);
+      const video = document.getElementById('video-nebulosa');
+      if (video && video.videoWidth) {
+        const e = Math.max(1080 / video.videoWidth, 1350 / video.videoHeight);
+        ctx.drawImage(video, (1080 - video.videoWidth * e) / 2, (1350 - video.videoHeight * e) / 2, video.videoWidth * e, video.videoHeight * e);
+      }
+      const velo = ctx.createLinearGradient(0, 0, 0, 1350);
+      velo.addColorStop(0, 'rgba(13, 8, 25, 0.72)');
+      velo.addColorStop(0.45, 'rgba(13, 8, 25, 0.45)');
+      velo.addColorStop(0.68, 'rgba(13, 8, 25, 0.9)');
+      velo.addColorStop(1, 'rgba(13, 8, 25, 0.97)');
+      ctx.fillStyle = velo;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = "700 60px 'Poppins', sans-serif";
+      ctx.fillText('Mi constelación de arte', 540, 118);
+      const fecha = new Date().toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' });
+      ctx.fillStyle = '#e0cff5';
+      ctx.font = "400 28px 'Poppins', sans-serif";
+      ctx.fillText(`${ESTRELLAS_META} obras visitadas · ${fecha}`, 540, 166);
+      dibujarConstelacion(ctx, 70, 190, 940, 650);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = "400 26px 'Poppins', sans-serif";
+      visitadas.slice(0, ESTRELLAS_META).forEach((n, i) => {
+        const obra = obras[n - 1];
+        if (!obra) return;
+        const mitad = Math.ceil(ESTRELLAS_META / 2);
+        let titulo = obra.datos.titulo;
+        while (titulo.length > 4 && ctx.measureText(titulo).width > 430) titulo = titulo.slice(0, -2).trimEnd() + '…';
+        ctx.fillText(titulo, i < mitad ? 80 : 570, 900 + (i % mitad) * 45);
+      });
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f4d06f';
+      ctx.font = "700 58px 'Poppins', sans-serif";
+      ctx.fillText(SITIO_WEB, 540, 1262);
+      ctx.fillStyle = '#e0cff5';
+      ctx.font = "400 26px 'Poppins', sans-serif";
+      ctx.fillText('Enciende la tuya', 540, 1306);
+
+      canvas.toBlob((blob) => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'mi-constelacion-galerianebulosa.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+        avisar('Tu recuerdo se está descargando.');
+      }, 'image/png');
+    }
+
     // COMPONENTE DE CLICS DE OBRAS (VINCULA CLIC A PLANOS Y CAJAS HIJAS)
     AFRAME.registerComponent('obra-interactiva', {
       schema: {
         titulo: { type: 'string', default: '' },
+        artista: { type: 'string', default: '' },
+        tecnica: { type: 'string', default: '' },
+        pregunta: { type: 'string', default: '' },
         desc: { type: 'string', default: '' },
         link: { type: 'string', default: 'https://galerianebulosa.com/obras-destacadas/' }
       },
       init: function () {
         const el = this.el;
-        const data = leerTextos(el, 'obra-interactiva', ['titulo', 'desc', 'link'], this.data);
+        const data = leerTextos(el, 'obra-interactiva', ['titulo', 'artista', 'tecnica', 'pregunta', 'desc', 'link'], this.data);
+        el.fichaDatos = data;
 
         const vincularClic = (target) => {
           target.classList.add('clickable');
           target.addEventListener('click', (e) => {
             e.stopPropagation();
             if (!clicValido(e)) return;
-            abrirModalObra(data.titulo, data.desc, data.link);
+            abrirFicha(data, el);
           });
         };
 
@@ -1257,6 +2005,7 @@
       init: function () {
         const el = this.el;
         const data = leerTextos(el, 'lienzo-obra', ['titulo', 'subtitulo', 'src'], this.data);
+        el.imagenObra = data.src;
 
         const aplicarTextura = (texture) => {
           texture.colorSpace = THREE.SRGBColorSpace;
@@ -1545,6 +2294,68 @@
 </head>
 <body class="cargando" style="margin: 0; overflow: hidden; background-color: #000;">
 
+  <!-- RECORRIDO GUIADO, ESTRELLAS Y VISOR DE LA OBRA -->
+  <div id="cortina"></div>
+  <button id="contador-estrellas" onclick="abrirConstelacion()" title="Ver mi constelación">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"></path></svg>
+    <span id="contador-texto">0 estrellas</span>
+  </button>
+  <div id="recorrido">
+    <button onclick="obraAnterior()" aria-label="Ir a la obra anterior">‹ Anterior</button>
+    <button id="recorrido-actual" onclick="abrirObraActual()" title="Abrir la ficha de esta obra">Recorrer obras</button>
+    <button onclick="obraSiguiente()" aria-label="Ir a la obra siguiente">Siguiente ›</button>
+  </div>
+  <button id="nebu-boton" onclick="alternarNebu(event.detail === 0)" aria-label="Preguntarle a Nebu, guía de la galería" aria-expanded="false" aria-controls="nebu-panel">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 17V11" stroke="#cbb5ec" stroke-width="2.6" stroke-linecap="round"></path>
+        <path class="nebu-antena" d="M32 1l1.9 5.1L39 8l-5.1 1.9L32 15l-1.9-5.1L25 8l5.1-1.9z" fill="#f4d06f"></path>
+        <rect x="5.5" y="30" width="6" height="13" rx="3" fill="#9a6be0"></rect><rect x="52.5" y="30" width="6" height="13" rx="3" fill="#9a6be0"></rect>
+        <rect x="10" y="17" width="44" height="38" rx="16" fill="#e9defa"></rect>
+        <rect x="15.5" y="24" width="33" height="23" rx="10.5" fill="#23143f"></rect>
+        <g class="nebu-ojos" fill="#f4d06f"><ellipse cx="25" cy="33.5" rx="2.9" ry="3.9"></ellipse><ellipse cx="39" cy="33.5" rx="2.9" ry="3.9"></ellipse></g>
+        <path d="M27.5 41c2.700 2.300 6.300 2.300 9 0" fill="none" stroke="#e98ad6" stroke-width="2.2" stroke-linecap="round"></path>
+      </svg>
+  </button>
+  <button id="nebu-saludo" onclick="abrirNebu(event.detail === 0)">¡Hola! Soy Nebu. ¿Te ayudo a recorrer la galería?</button>
+  <div id="nebu-panel" role="dialog" aria-label="Nebu, guía de la galería">
+    <div class="nebu-cabecera">
+      <div class="nebu-cara"><svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 17V11" stroke="#cbb5ec" stroke-width="2.6" stroke-linecap="round"></path>
+        <path class="nebu-antena" d="M32 1l1.9 5.1L39 8l-5.1 1.9L32 15l-1.9-5.1L25 8l5.1-1.9z" fill="#f4d06f"></path>
+        <rect x="5.5" y="30" width="6" height="13" rx="3" fill="#9a6be0"></rect><rect x="52.5" y="30" width="6" height="13" rx="3" fill="#9a6be0"></rect>
+        <rect x="10" y="17" width="44" height="38" rx="16" fill="#e9defa"></rect>
+        <rect x="15.5" y="24" width="33" height="23" rx="10.5" fill="#23143f"></rect>
+        <g class="nebu-ojos" fill="#f4d06f"><ellipse cx="25" cy="33.5" rx="2.9" ry="3.9"></ellipse><ellipse cx="39" cy="33.5" rx="2.9" ry="3.9"></ellipse></g>
+        <path d="M27.5 41c2.700 2.300 6.300 2.300 9 0" fill="none" stroke="#e98ad6" stroke-width="2.2" stroke-linecap="round"></path>
+      </svg></div>
+      <div><strong>Nebu</strong><small>Tu guía de la galería</small></div>
+      <button id="nebu-cerrar" onclick="cerrarNebu()" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="nebu-cuerpo" aria-live="polite"></div>
+  </div>
+  <div id="constelacion-overlay" onclick="if(event.target === this) cerrarConstelacion()">
+    <div id="constelacion-panel" role="dialog" aria-labelledby="constelacion-titulo">
+      <button id="constelacion-cerrar" onclick="cerrarConstelacion()" aria-label="Cerrar">✕</button>
+      <canvas width="860" height="620" role="img" aria-label="Tu constelación"></canvas>
+      <h2 id="constelacion-titulo"></h2>
+      <p id="constelacion-texto"></p>
+      <div class="ficha-acciones">
+        <button class="ancho" onclick="verConstelacionEnNebulosa()">Verla en la nebulosa</button>
+        <button class="ancho" id="constelacion-recuerdo" onclick="descargarRecuerdo()">Descargar mi recuerdo</button>
+      </div>
+      <button id="constelacion-reiniciar" onclick="reiniciarConstelacion()">Empezar de nuevo</button>
+    </div>
+  </div>
+  <div id="zoom-obra">
+    <img alt="">
+    <div class="zoom-controles">
+      <button class="signo" onclick="acercarZoom(1 / 1.5)" aria-label="Alejar">−</button>
+      <button class="signo" onclick="acercarZoom(1.5)" aria-label="Acercar">+</button>
+      <button onclick="cerrarZoom()">Cerrar</button>
+    </div>
+  </div>
+  <div id="aviso" role="status"></div>
+
   <!-- PANTALLA DE CARGA -->
   <div id="pantalla-carga" role="status">
     <div id="carga-titulo">Galería Nebulosa</div>
@@ -1557,10 +2368,21 @@
   <div id="artwork-modal-overlay" onclick="if(event.target === this) cerrarModalObra()">
     <div id="artwork-modal">
       <button id="artwork-modal-close" onclick="cerrarModalObra()" title="Cerrar">✕</button>
+      <button id="artwork-modal-imagen" onclick="abrirZoom()"><img alt=""><span>Toca la imagen para acercarla</span></button>
+      <div>
       <span id="artwork-modal-badge">Galería Nebulosa</span>
       <h2 id="artwork-modal-title">Título de la Obra</h2>
+      <p id="artwork-modal-artista"></p>
+      <p id="artwork-modal-tecnica"></p>
       <p id="artwork-modal-desc">Descripción del cuadro...</p>
+      <p id="artwork-modal-pregunta"></p>
       <a id="artwork-modal-link" href="https://galerianebulosa.com/obras-destacadas/" target="_blank">Ver obra completa ↗</a>
+      <div class="ficha-acciones" id="ficha-acciones">
+        <a id="ficha-consultar" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        <button onclick="compartirObra()">Compartir obra</button>
+        <button class="ancho" onclick="siguienteDesdeFicha()">Ir a la siguiente obra</button>
+      </div>
+      </div>
     </div>
   </div>
 
@@ -1586,11 +2408,11 @@
     </div>
     
     <div class="arrow-pad">
-      <div class="key-cap" onclick="moverConBoton('ArrowUp')">↑</div>
+      <div class="key-cap" data-tecla="ArrowUp">↑</div>
       <div class="arrow-row">
-        <div class="key-cap" onclick="moverConBoton('ArrowLeft')">←</div>
-        <div class="key-cap" onclick="moverConBoton('ArrowDown')">↓</div>
-        <div class="key-cap" onclick="moverConBoton('ArrowRight')">→</div>
+        <div class="key-cap" data-tecla="ArrowLeft">←</div>
+        <div class="key-cap" data-tecla="ArrowDown">↓</div>
+        <div class="key-cap" data-tecla="ArrowRight">→</div>
       </div>
     </div>
     <span class="guide-teclas" style="font-size: 10px; color: #9c9cb8;">Clic flechas o WASD</span>
@@ -1645,7 +2467,7 @@
     <a-entity light="type: spot; color: #fff1d6; intensity: 6.5; angle: 52; penumbra: 0.7; distance: 35;" position="0 8.0 -22" rotation="-55 0 0"></a-entity>
 
     <!-- MODELO 3D DE LA SALA -->
-    <a-entity id="sala-nebulosa" enhancer cargador-sala position="0 0 0"></a-entity>
+    <a-entity id="sala-nebulosa" enhancer cargador-sala recorrido-guiado position="0 0 0"></a-entity>
 
     <!-- RÓTULO EXTERIOR -->
     <a-plane id="rotulo-exterior" position="-18.13 2.20 -4.89" rotation="0 0 0" width="3.6" height="0.9" rotulo-poppins></a-plane>
